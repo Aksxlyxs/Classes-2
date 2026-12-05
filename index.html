@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Classes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Spring 2027 Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: blunt, calm, instant — a glance tells you where to be.
+   IDEA: a stadium departures board for your week.
+   PICTURE: the live "next up" panel, then the day as a list with big hanging times.
+   COLOUR and TYPE: black shades, one hot red for anything urgent; Barlow Condensed numbers, Inter text.
+   LAYOUT: one narrow column built for a phone; week grid and watch-outs below. */
+:root{color-scheme:dark;--bg:#0a0a0b;--s1:#121214;--s2:#1a1a1d;--s3:#232327;--ln:#2a2a2f;--ink:#f4f4f5;--mute:#8d8d95;--dim:#5a5a61;--red:#ff2d46;--red2:#b3142a;--redbg:rgba(255,45,70,.11)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+.num{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h2{font-size:20px;line-height:1.2;margin:0 0 14px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 12px}
+.top .t{font-weight:700;font-size:19px;line-height:1.2}
+.top .t small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+#clock{font-size:22px;font-weight:600;color:var(--mute);white-space:nowrap}
+</style>
+<header class="top">
+  <div class="t"><span id="dt"></span><small>Spring 2027 · West Campus</small></div>
+  <div id="clock" class="num"></div>
+</header>
+
+<style>
+.hero{position:relative;background:linear-gradient(160deg,#1d0a0e 0%,var(--s1) 55%);border:1px solid var(--ln);border-radius:22px;padding:22px 20px 20px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--red)}
+.hero.calm::before{background:var(--dim)}
+.lbl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.lbl.hot{color:var(--red)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,45,70,.6);animation:p 1.6s infinite}
+.calm .dot{background:var(--dim);animation:none}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(255,45,70,0)}100%{box-shadow:0 0 0 0 rgba(255,45,70,0)}}
+.hn{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:700;margin:10px 0 4px;text-wrap:balance;letter-spacing:-.5px}
+.hc{color:var(--mute);font-size:15px}
+.hgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 18px;align-items:flex-end;margin-top:16px}
+.hroom{font-size:clamp(30px,8.5vw,42px);font-weight:700;line-height:1;white-space:nowrap}
+.hroom small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--mute);font-weight:500;margin-top:6px}
+.cd{text-align:right;white-space:nowrap;margin-left:auto}
+.cd b{display:block;font-size:clamp(34px,10vw,52px);line-height:.95;color:var(--red);font-weight:700}
+.calm .cd b{color:var(--ink)}
+.cd span{font-size:13px;color:var(--mute)}
+.bar{height:6px;background:var(--s3);border-radius:6px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width 1s linear}
+.then{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln);font-size:15px;color:var(--mute)}
+.then b{color:var(--ink);font-weight:600}
+.then .w{color:var(--red);font-weight:600}
+</style>
+<section class="hero" id="hero" aria-live="polite"></section>
+
+<style>
+.sem{display:flex;align-items:center;gap:12px;margin:14px 2px 0;font-size:13px;color:var(--mute)}
+.sem .track{flex:1;height:4px;background:var(--s2);border-radius:4px;overflow:hidden}
+.sem .track i{display:block;height:100%;background:#6b6b73}
+.sem b{color:var(--ink);font-weight:600;white-space:nowrap}
+</style>
+<div class="sem"><b id="semw"></b><div class="track"><i id="semi"></i></div><span id="semr" style="white-space:nowrap"></span></div>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:26px 0 16px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{min-height:56px;border-radius:14px;background:var(--s1);border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative}
+.tab b{font-size:15px;font-weight:700}
+.tab span{font-size:11px;color:var(--mute)}
+.tab.wkd b{color:var(--mute)}.tab.wkd.on b{color:#0a0a0b}
+.tab.on{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
+.tab.on span{color:#45454b}
+.tab.today::after{content:"";position:absolute;top:3px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 14px}
+.dh h3{margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px}
+.dh p{margin:0;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:start}
+.tm{text-align:right;padding-top:12px;white-space:nowrap}
+.tm b{display:block;font-size:30px;line-height:1;font-weight:700}
+.tm span{font-size:12px;color:var(--mute);font-weight:600}
+.tm small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.card{display:block;width:100%;text-align:left;background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;transition:transform .15s,border-color .15s}
+.card:active{transform:scale(.985)}
+.card .nm{font-weight:700;font-size:17px;line-height:1.25}
+.card .rm{font-size:26px;font-weight:700;margin:6px 0 2px;line-height:1.05}
+.card .mt{font-size:14px;color:var(--mute)}
+.row.now .card{border-color:var(--red);background:linear-gradient(0deg,var(--redbg),var(--redbg)),var(--s1)}
+.row.now .tm b{color:var(--red)}
+.row.past{opacity:.38}
+.tagnow{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-left:6px;vertical-align:2px}
+.gap{margin:8px 0 8px 90px;padding:8px 12px;border-left:2px dashed var(--ln);font-size:14px;color:var(--mute)}
+.gap.tight{border-left:2px solid var(--red);color:var(--ink);background:var(--redbg);border-radius:0 10px 10px 0}
+.gap.tight b{color:var(--red)}
+.off{background:var(--s1);border:1px dashed var(--ln);border-radius:16px;padding:34px 18px;text-align:center}
+.off b{display:block;font-size:36px;font-weight:700}
+.off span{color:var(--mute)}
+@media(max-width:420px){.row{grid-template-columns:62px minmax(0,1fr);gap:10px}.tm b{font-size:25px}.gap{margin-left:72px}}
+</style>
+<style>
+.pv{margin-top:16px;background:var(--s1);border:1px solid var(--red2);border-radius:18px;padding:16px;display:grid;gap:4px}
+.pvh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pvh span{font-size:13px;font-weight:700;color:var(--red)}
+.pvh b{font-size:21px;font-weight:700;flex:1 1 auto}
+.pvh em{font-style:normal;font-size:14px;color:var(--mute)}
+.pvr{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;justify-items:start;text-align:left;padding:10px 0;border-top:1px solid var(--ln);min-height:44px;width:100%}
+.pvr b{font-size:20px;font-weight:700;white-space:nowrap}
+.pvr .r{font-size:18px;font-weight:600;white-space:nowrap}
+.pvw{font-size:14px;color:var(--ink);background:var(--redbg);border-radius:10px;padding:10px 12px;margin-top:6px}
+.pvgo{margin-top:10px;min-height:46px;border-radius:12px;background:var(--s3);font-weight:600}
+@media(max-width:460px){.pvr{grid-template-columns:92px minmax(0,1fr)}.pvr .r{grid-column:2}.pvr b{font-size:18px}}
+</style>
+<nav class="tabs" id="tabs" aria-label="Days"></nav>
+<section id="day"></section>
+
+<style>
+.wk{margin-top:40px}
+.grid{position:relative;display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:4px;height:400px}
+.col{position:relative;background:var(--s1);border-radius:10px}
+.col.td{background:var(--s2);outline:1px solid #3a3a40}
+.hl{position:absolute;left:0;right:0;border-top:1px solid #1f1f23}
+.hrs{position:relative}
+.hrs span{position:absolute;right:4px;transform:translateY(-50%);font-size:12px;color:var(--dim);white-space:nowrap}
+.blk{position:absolute;left:3px;right:3px;border-radius:8px;background:var(--s3);border:1px solid #34343a;padding:5px 6px;text-align:left;overflow:hidden;display:flex;flex-direction:column;gap:1px}
+.blk b{font-size:13px;line-height:1.15;font-weight:700}
+.blk span{font-size:12px;color:var(--mute);line-height:1.15}
+.blk.now{border-color:var(--red);background:#2a0e14}
+.nowl{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:2}
+.nowl::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.wd{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:4px;margin-bottom:6px;font-size:13px;color:var(--mute);text-align:center;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.stats b{display:block;font-size:26px;font-weight:700;line-height:1.05}
+.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:420px){.blk{padding:4px}.blk b{font-size:12px}.blk span{font-size:11px}.grid{grid-template-columns:30px repeat(5,minmax(0,1fr))}.wd{grid-template-columns:30px repeat(5,minmax(0,1fr))}.hrs span{font-size:11px}}
+</style>
+<section class="wk">
+  <h2>The whole week</h2>
+  <div class="wd"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<style>
+.wo{margin-top:40px}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.wl li.hot{border-color:var(--red2)}
+.wl .k{font-size:20px;font-weight:700;line-height:1.1}
+.wl li.hot .k{color:var(--red)}
+.wl b{display:block;font-weight:600}
+.wl span{font-size:14px;color:var(--mute)}
+</style>
+<section class="wo">
+  <h2>Watch out for</h2>
+  <ul class="wl">
+    <li class="hot"><div class="k num">Thu<br>2:15</div><div><b>15 minutes to cross campus</b><span>Programming ends 2:15 PM in Bldg 7 → Psychology starts 2:30 PM in Bldg 11, Rm 216. Pack up early.</span></div></li>
+    <li class="hot"><div class="k num">Mon Wed<br>11:15</div><div><b>15 minutes between Humanities and Earth Science</b><span>Same building (Bldg 1), different rooms: 148 → 228.</span></div></li>
+    <li><div class="k num">Mon Wed<br>12:45</div><div><b>1 h 45 min break</b><span>Your lunch window. Comp I is next at 2:30 PM in a different building: Bldg 5, Rm 214.</span></div></li>
+    <li><div class="k num">Thu</div><div><b>Programming meets once a week</b><span>COP 1000C is Thursday only, 1:00 PM in Bldg 7, Rm 129. The easy one to forget.</span></div></li>
+    <li><div class="k num">Tue</div><div><b>Light day: one class</b><span>Just Psychology at 2:30 PM, Bldg 11, Rm 216.</span></div></li>
+    <li><div class="k num">Fri</div><div><b>No classes</b><span>Fridays are free all semester.</span></div></li>
+    <li><div class="k num">Jan 11</div><div><b>Jan 11 – May 2, 2027</b><span>Holidays and breaks aren't on this page. Check Valencia's academic calendar for days off.</span></div></li>
+  </ul>
+</section>
+
+<style>
+.ft{margin-top:32px;font-size:13px;color:var(--dim);text-align:center}
+.bk{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;transition:opacity .2s}
+.bk.open{opacity:1}
+.sh{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:760px;margin:0 auto;background:var(--s1);border:1px solid var(--ln);border-bottom:0;border-radius:22px 22px 0 0;padding:10px 20px 28px;transform:translateY(100%);transition:transform .25s ease}
+.sh.open{transform:none}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--s3);margin:0 auto 14px}
+.sh h3{margin:0 0 2px;font-size:26px;line-height:1.15;font-weight:700}
+.sh .cc{color:var(--mute);margin-bottom:16px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 12px;font-size:16px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}
+.shb{display:flex;gap:8px;margin-top:20px}
+.shb button{flex:1;min-height:48px;border-radius:14px;background:var(--s3);font-weight:600}
+.shb .x{background:var(--ink);color:#0a0a0b}
+</style>
+<p class="ft">From your Banner schedule · 5 classes · 15 credits · Tap any class for details · Works offline</p>
+</div>
+
+<div class="bk" id="bk" hidden></div>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shn" hidden>
+  <div class="grab"></div>
+  <h3 id="shn"></h3>
+  <div class="cc" id="shc"></div>
+  <dl class="kv" id="shk"></dl>
+  <div class="shb"><button id="cp">Copy CRN</button><button class="x" id="cl">Close</button></div>
+</div>
+
+<script>
+{
+const C=[
+ {id:'hum',code:'HUM 1020',name:'Intro to Humanities',sh:'Humanities',g:'Hum',days:[1,3],s:600,e:675,b:'1',r:'148',p:'Kelly Perez',crn:'24810'},
+ {id:'esc',code:'ESC 1000',name:'Earth Science',sh:'Earth Science',g:'Earth',days:[1,3],s:690,e:765,b:'1',r:'228',p:'Kevin Chau',crn:'24214'},
+ {id:'enc',code:'ENC 1101',name:'Freshman Comp I',sh:'Comp I',g:'Comp I',days:[1,3],s:870,e:945,b:'5',r:'214',p:'Kenny Kimberly',crn:'21739'},
+ {id:'cop',code:'COP 1000C',name:'Intro to Programming Concepts',sh:'Programming',g:'Prog',days:[4],s:780,e:855,b:'7',r:'129',p:"Ian O'Toole",crn:'22601'},
+ {id:'psy',code:'PSY 2012',name:'General Psychology',sh:'Psychology',g:'Psych',days:[2,4],s:870,e:945,b:'11',r:'216',p:'Kathy Oses',crn:'21223'}
+];
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const START=new Date(2027,0,11),END=new Date(2027,4,2,23,59,59);
+const $=id=>document.getElementById(id);
+const on=d=>C.filter(c=>c.days.includes(d)).sort((a,b)=>a.s-b.s);
+const hm=m=>{let h=Math.floor(m/60)%12||12;return h+':'+String(m%60).padStart(2,'0')};
+const ap=m=>m>=720?'PM':'AM';
+const t=m=>hm(m)+' '+ap(m);
+const dur=m=>{const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min'};
+const where=c=>'Bldg '+c.b+' · Rm '+c.r;
+const mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const inSem=d=>d>=START&&d<=END;
+const mins=d=>d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+const dayDiff=(a,b)=>Math.round((mid(b)-mid(a))/864e5);
+
+function nextAfter(now){
+  const m=mins(now),base=mid(now);
+  for(let i=0;i<400;i++){
+    const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);
+    if(d<START)continue;if(d>END)return null;
+    for(const c of on(d.getDay()))if(i>0||c.s>m)return{c,d,i};
+  }
+  return null;
+}
+function gapText(a,b){
+  const g=b.s-a.e;
+  if(g<=15){
+    return a.b===b.b
+      ?'<div class="gap tight"><b>'+g+' min</b> · same building, Rm '+a.r+' → '+b.r+'</div>'
+      :'<div class="gap tight"><b>'+g+' min</b> to get from Bldg '+a.b+' → Bldg '+b.b+'. Move fast.</div>';
+  }
+  return '<div class="gap">'+dur(g)+' free'+(a.b!==b.b?' · next class is in Bldg '+b.b:'')+'</div>';
+}
+
+let sel=null;
+const ORD=[1,2,3,4,5,6,0];
+function preview(isToday){
+  const now=new Date();let d,when,date='';
+  if(isToday){const n=nextAfter(now);if(!n)return '';d=n.d.getDay();date=', '+MN[n.d.getMonth()]+' '+n.d.getDate();when=n.i===1?'tomorrow':'in '+n.i+' days'}
+  else{d=sel;do{d=(d+1)%7}while(!on(d).length);when=''}
+  const L=on(d);
+  const tight=L.slice(1).map((c,i)=>[L[i],c]).filter(([a,b])=>b.s-a.e<=15);
+  return '<div class="pv"><div class="pvh"><span>Coming up</span><b>'+DN[d]+date+'</b>'+(when?'<em>'+when+'</em>':'')+'</div>'
+   +L.map(c=>'<button class="pvr" data-id="'+c.id+'"><b class="num">'+t(c.s)+'</b><span>'+c.sh+'</span><span class="r num">'+where(c)+'</span></button>').join('')
+   +(tight.length?'<div class="pvw">Heads-up: '+tight.map(([a,b])=>(b.s-a.e)+' min from '+a.sh+' to '+b.sh+(a.b===b.b?' (same building)':' (Bldg '+a.b+' → '+b.b+')')).join('; ')+'</div>':'')
+   +'<button class="pvgo" data-d="'+d+'">Open '+DN[d]+' →</button></div>';
+}
+function hero(){
+  const now=new Date(),m=mins(now),el=$('hero');
+  $('dt').textContent=DN[now.getDay()]+', '+MN[now.getMonth()]+' '+now.getDate();
+  $('clock').textContent=hm(now.getHours()*60+now.getMinutes())+' '+ap(now.getHours()*60);
+  if(now>END){el.className='hero calm';el.innerHTML='<div class="lbl"><i class="dot"></i>Semester over</div><div class="hn">Spring 2027 is done.</div><div class="hc">Your last classes were the week of April 26.</div>';return}
+  const today=inSem(now)?on(now.getDay()):[];
+  const cur=today.find(c=>m>=c.s&&m<c.e);
+  if(cur){
+    const left=Math.ceil(cur.e-m),pct=(m-cur.s)/(cur.e-cur.s)*100;
+    const nx=today.find(c=>c.s>=cur.e);
+    el.className='hero';
+    el.innerHTML='<div class="lbl hot"><i class="dot"></i>In class now</div><div class="hn">'+cur.name+'</div><div class="hc">'+cur.code+' · '+cur.p+'</div>'
+     +'<div class="hgrid"><div class="hroom num">'+where(cur)+'<small>'+t(cur.s)+' – '+t(cur.e)+'</small></div><div class="cd num"><b>'+left+' min</b><span>left</span></div></div>'
+     +'<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
+     +(nx?'<div class="then">Then <b>'+nx.sh+'</b> at '+t(nx.s)+' · '+where(nx)+(nx.s-cur.e<=15?' · <span class="w">'+(nx.s-cur.e)+' min to get there</span>':'')+'</div>':'<div class="then">Last class of the day.</div>');
+    return;
+  }
+  const n=nextAfter(now);
+  if(!n){el.className='hero calm';el.innerHTML='<div class="lbl"><i class="dot"></i>All done</div><div class="hn">No more classes this semester.</div>';return}
+  const c=n.c;
+  let lbl,cd,cds,hot=false;
+  if(n.i===0){
+    const left=c.s-m;hot=left<=20;
+    lbl=hot?'Leave now':'Next up today';
+    cd=left<60?Math.ceil(left)+' min':dur(Math.round(left));cds='until it starts';
+  }else{
+    const pre=now<START;
+    lbl=pre?'First day of class':(today.length?'Done for today':'No class today');
+    cd=n.i===1?'Tomorrow':n.i+' days';cds=n.i===1?DN[n.d.getDay()]:'until '+DS[n.d.getDay()]+', '+MN[n.d.getMonth()]+' '+n.d.getDate();
+  }
+  el.className='hero'+(hot||n.i===0?'':' calm');
+  const day=n.i===0?'Today':n.i===1?'Tomorrow':DN[n.d.getDay()]+', '+MN[n.d.getMonth()]+' '+n.d.getDate();
+  el.innerHTML='<div class="lbl'+(hot?' hot':'')+'"><i class="dot"></i>'+lbl+'</div><div class="hn">'+c.name+'</div><div class="hc">'+day+' at '+t(c.s)+' · '+c.code+' · '+c.p+'</div>'
+   +'<div class="hgrid"><div class="hroom num">'+where(c)+'<small>'+t(c.s)+' – '+t(c.e)+'</small></div><div class="cd num"><b>'+cd+'</b><span>'+cds+'</span></div></div>';
+}
+
+function sem(){
+  const now=new Date();let w,p,r;
+  if(now<START){w='Starts Mon, Jan 11';p=0;r=dayDiff(now,START)+' days away'}
+  else if(now>END){w='Finished';p=100;r='May 2'}
+  else{const d=dayDiff(START,now);w='Week '+(Math.floor(d/7)+1)+' of 16';p=d/112*100;r=dayDiff(now,END)+' days left'}
+  $('semw').textContent=w;$('semi').style.width=p+'%';$('semr').textContent=r;
+}
+
+function tabs(){
+  const now=new Date(),td=inSem(now)?now.getDay():-1;
+  $('tabs').innerHTML=ORD.map(d=>{const n=on(d).length;return '<button class="tab'+(d===sel?' on':'')+(d===0||d===6?' wkd':'')+(d===td?' today':'')+'" data-d="'+d+'" aria-pressed="'+(d===sel)+'"><b>'+DS[d]+'</b><span>'+(n?n+' class'+(n>1?'es':''):'Off')+'</span></button>'}).join('');
+}
+function day(){
+  const now=new Date(),m=mins(now),isT=inSem(now)&&now.getDay()===sel,L=on(sel);
+  const doneT=isT&&L.length&&m>=L[L.length-1].e;
+  if(!L.length){$('day').innerHTML='<div class="dh"><h3>'+DN[sel]+((inSem(now)||now<START)&&now.getDay()===sel?' <span class="tagnow">TODAY</span>':'')+'</h3></div><div class="off"><b class="num">No classes</b><span>Nothing on campus. Rest up.</span></div>'+preview(now.getDay()===sel);return}
+  const head='<div class="dh"><h3>'+DN[sel]+(isT?' <span class="tagnow">TODAY</span>':'')+'</h3><p>'+L.length+' class'+(L.length>1?'es':'')+' · on campus '+t(L[0].s)+' – '+t(L[L.length-1].e)+'</p></div>';
+  $('day').innerHTML=head+L.map((c,i)=>{
+    const st=isT?(m>=c.e?' past':m>=c.s?' now':''):'';
+    return (i?gapText(L[i-1],c):'')+'<div class="row'+st+'"><div class="tm num"><b>'+hm(c.s)+'</b><span>'+ap(c.s)+'</span><small>to '+t(c.e)+'</small></div>'
+     +'<button class="card" data-id="'+c.id+'"><div class="nm">'+c.name+(st===' now'?'<span class="tagnow">NOW</span>':'')+'</div><div class="rm num">'+where(c)+'</div><div class="mt">'+c.code+' · '+c.p+'</div></button></div>';
+  }).join('')+(doneT?preview(true):'');
+}
+
+const G0=570,G1=990;
+const y=m=>((m-G0)/(G1-G0)*100).toFixed(2)+'%';
+function grid(){
+  const now=new Date(),m=mins(now),td=inSem(now)?now.getDay():-1;
+  const lines=[600,660,720,780,840,900,960].map(h=>'<div class="hl" style="top:'+y(h)+'"></div>').join('');
+  let h='<div class="hrs">'+[600,660,720,780,840,900,960].map(x=>'<span class="num" style="top:'+y(x)+'">'+(Math.floor(x/60)%12||12)+(x>=720?'p':'a')+'</span>').join('')+'</div>';
+  for(let d=1;d<=5;d++){
+    h+='<div class="col'+(d===td?' td':'')+'">'+lines+on(d).map(c=>{
+      const nw=d===td&&m>=c.s&&m<c.e;
+      return '<button class="blk'+(nw?' now':'')+'" data-id="'+c.id+'" style="top:'+y(c.s)+';height:calc('+((c.e-c.s)/(G1-G0)*100).toFixed(2)+'% - 2px)"><b>'+c.g+'</b><span>'+c.b+'-'+c.r+'</span><span>'+hm(c.s)+'</span></button>';
+    }).join('')+(d===td&&m>=G0&&m<=G1?'<div class="nowl" style="top:'+y(m)+'"></div>':'')+'</div>';
+  }
+  $('grid').innerHTML=h;
+}
+function stats(){
+  const tot=C.reduce((a,c)=>a+(c.e-c.s)*c.days.length,0);
+  $('stats').innerHTML='<div><b class="num">'+dur(tot).replace(' min','m').replace(' h','h')+'</b><span>in class a week</span></div><div><b class="num">4 days</b><span>on campus</span></div><div><b class="num">10:00</b><span>earliest start</span></div>';
+}
+
+function pickDefault(){return new Date().getDay()}
+function _old(){
+  const now=new Date(),d=now.getDay();
+  if(inSem(now)&&d>=1&&d<=5){const L=on(d);if(L.length&&mins(now)<L[L.length-1].e)return d}
+  const n=nextAfter(now);return n?n.d.getDay():1;
+}
+
+let openId=null,lastFocus=null;
+function openSheet(id){
+  const c=C.find(x=>x.id===id);if(!c)return;openId=id;lastFocus=document.activeElement;
+  $('shn').textContent=c.name;$('shc').textContent=c.code+' · 3.0 credits';
+  $('shk').innerHTML='<dt>Days</dt><dd>'+c.days.map(d=>DN[d]).join(' & ')+'</dd><dt>Time</dt><dd>'+t(c.s)+' – '+t(c.e)+'</dd><dt>Where</dt><dd>West Campus, Bldg '+c.b+', Rm '+c.r+'</dd><dt>Professor</dt><dd>'+c.p+'</dd><dt>CRN</dt><dd>'+c.crn+'</dd><dt>Dates</dt><dd>Jan 11 – May 2, 2027</dd>';
+  $('cp').textContent='Copy CRN '+c.crn;
+  $('bk').hidden=false;$('sh').hidden=false;
+  requestAnimationFrame(()=>{$('bk').classList.add('open');$('sh').classList.add('open');$('cl').focus()});
+}
+function closeSheet(){
+  $('bk').classList.remove('open');$('sh').classList.remove('open');openId=null;
+  setTimeout(()=>{if(!openId){$('bk').hidden=true;$('sh').hidden=true}},250);
+  if(lastFocus)lastFocus.focus();
+}
+
+document.addEventListener('click',e=>{
+  const tb=e.target.closest('.tab,.pvgo');
+  if(tb){sel=+tb.dataset.d;tabs();day();if(tb.classList.contains('pvgo'))$('tabs').scrollIntoView({behavior:'smooth'});return}
+  const it=e.target.closest('[data-id]');
+  if(it){openSheet(it.dataset.id)}
+});
+$('bk').addEventListener('click',closeSheet);
+$('cl').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&openId)closeSheet();
+  if(!openId&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&e.target.closest('.tabs')){sel=ORD[(ORD.indexOf(sel)+(e.key==='ArrowRight'?1:6))%7];tabs();day();document.querySelector('.tab.on').focus()}
+});
+$('cp').addEventListener('click',async()=>{
+  const c=C.find(x=>x.id===openId);if(!c)return;
+  try{await navigator.clipboard.writeText(c.crn);$('cp').textContent='Copied'}catch(_){$('cp').textContent='CRN '+c.crn}
+});
+
+sel=pickDefault();
+const all=()=>{hero();sem();tabs();day();grid()};
+stats();all();
+let lastMin=new Date().getMinutes();
+const tick=setInterval(()=>{hero();const mm=new Date().getMinutes();if(mm!==lastMin){lastMin=mm;sem();day();grid();tabs()}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){sel=new Date().getDay();all();window.scrollTo(0,0)}});
+window.addEventListener('pageshow',e=>{if(e.persisted){sel=new Date().getDay();all()}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
